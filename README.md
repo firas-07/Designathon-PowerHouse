@@ -63,3 +63,10 @@ Vercel's serverless filesystem is ephemeral, so SQLite data would be lost there 
 
 ## Sign-in (SSO)
 Set `AZURE_AD__CLIENT_ID`, `AZURE_AD__CLIENT_SECRET`, `AZURE_AD__TENANT_ID`, `PUBLIC_BASE_URL` and `SSO_ADMIN_EMAILS` in `.env`, and register `<PUBLIC_BASE_URL>/api/auth/callback` as a **Web** redirect URI in the Azure app. Leave the client id empty for the demo role switcher.
+
+## Deploy on Render (one service + persistent disk)
+1. Push the repo to GitHub (`.env` is git-ignored; never commit keys).
+2. Render -> New -> **Blueprint** -> select the repo. It reads `render.yaml` (web service, 1 GB disk mounted at `/var/data`, `DATA_DIR=/var/data`).
+3. Enter the secrets Render asks for: `LLM_API_KEYS`, `AZURE_AD__CLIENT_ID`, `AZURE_AD__CLIENT_SECRET`, `AZURE_AD__TENANT_ID`, `SSO_ADMIN_EMAILS`.
+4. After the first deploy, add `https://<your-service>.onrender.com/api/auth/callback` as a **Web** redirect URI in the Azure app registration.
+5. Open the site, sign in, then as Admin upload the handbook and control register. Run one instance only (SQLite).
