@@ -18,7 +18,7 @@ function Detail({ p }: { p: PolicyDraft }) {
   const pending = p.review_status === 'pending_review'
   const after = pending ? t : p.proposed_text
   return (
-    <section className="card pu-detail">
+    <section className="b card pu-detail">
       <div className="pu-head">
         <div className="col" style={{ gap: 4, minWidth: 0 }}>
           <span className="small muted">{p.policy_name} · {polId(p.policy_section_id)}</span>
