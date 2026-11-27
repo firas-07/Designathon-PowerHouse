@@ -1,0 +1,31 @@
+control_id,control_name,description,control_owner,owner_email,system,frequency,last_tested,test_result,linked_policy
+CTL-001,Information Security Policy Review,Board approval and periodic review of the Information Security Policy,Ananya Iyer (CISO),ananya.iyer@example.com,GRC Tool,Biennial,2025-01-15,Passed,POL-01§2
+CTL-002,ISRMC Meeting Cadence,ISRMC meets and minutes are recorded,Vikram Rao (CRO),vikram.rao@example.com,GRC Tool,Annual,2025-02-20,Passed,POL-01§4
+CTL-003,Board Security Reporting,CISO presents the annual information security report to the Board,Ananya Iyer (CISO),ananya.iyer@example.com,GRC Tool,Annual,2025-03-28,Passed,POL-01§5
+CTL-004,Incident Escalation SLA,Critical and High incidents are escalated to the CISO within 2 hours,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,SIEM,Monthly,2026-10-31,Passed,POL-02§2
+CTL-005,CERT-In Incident Reporting,Reportable cyber incidents are submitted to CERT-In,Ananya Iyer (CISO),ananya.iyer@example.com,SIEM,Per incident,2026-08-14,Failed,POL-02§3
+CTL-006,Incident Root-Cause Analysis,RCA completed within 30 days of incident closure,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,SIEM,Quarterly,2026-09-30,Passed,POL-02§3
+CTL-007,ITSC Meeting Cadence,IT Strategy Committee meets and reviews IT strategy and IT risk,Deepa Krishnan (CIO / Head of IT),deepa.krishnan@example.com,GRC Tool,Half-yearly,2026-06-30,Passed,POL-03§1
+CTL-008,IT Steering Committee Review,IT Steering Committee monitors projects and IT performance,Deepa Krishnan (CIO / Head of IT),deepa.krishnan@example.com,GRC Tool,Quarterly,2026-09-30,Passed,POL-03§2
+CTL-009,Securities IT Committee Review,Hexa Securities IT Committee reviews cyber compliance and audit observations,Nisha Bhatt (Compliance Officer Hexa Securities),nisha.bhatt@example.com,Trading Platform,Quarterly,2026-09-30,Passed,POL-03§3
+CTL-010,EOS Asset Tracking,Hardware and software inventory tracks end-of-support dates,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,CMDB,Quarterly,2025-04-30,Passed,POL-03§4
+CTL-011,Business Impact Analysis,BIA with RTO and RPO maintained for critical processes,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,Core Banking,Annual,2025-05-15,Passed,POL-04§1
+CTL-012,DR Drill - Core Banking,Annual DR switchover drill for Core Banking,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,Core Banking,Annual,2025-11-08,Failed,POL-04§2
+CTL-013,DR Drill - Trading Platform,Annual DR switchover drill for the Trading Platform,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,Trading Platform,Annual,2026-02-21,Passed,POL-04§2
+CTL-014,Role-Based Access Matrix,Access granted only per the approved RBAC matrix,Ananya Iyer (CISO),ananya.iyer@example.com,IAM,Quarterly,2026-09-15,Passed,POL-05§1
+CTL-015,Privileged MFA,MFA enforced for privileged users of critical systems via PAM,Ananya Iyer (CISO),ananya.iyer@example.com,PAM,Monthly,2026-10-31,Passed,POL-05§2
+CTL-016,User Access Re-certification,Business owners re-certify user access rights,Ananya Iyer (CISO),ananya.iyer@example.com,IAM,Half-yearly,2026-04-30,Failed,POL-05§3
+CTL-017,Privileged Activity Review,Review of privileged user activity logs,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,PAM,Half-yearly,2026-05-31,Passed,POL-05§3
+CTL-018,VPN MFA for Remote Access,Remote access only via VPN with MFA from managed devices,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,VPN Gateway,Quarterly,2026-09-30,Passed,POL-05§4
+CTL-019,Audit Trail Forwarding,Applications forward audit trails to the SIEM,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,SIEM,Monthly,2026-10-31,Passed,POL-06§1
+CTL-020,SOC Monitoring Coverage,SOC monitors SIEM alerts during staffed hours,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,SIEM,Monthly,2026-10-31,Passed,POL-06§2
+CTL-021,SIEM Log Retention,Logs retained in the SIEM for 90 days,Farhan Qureshi (Head SOC),farhan.qureshi@example.com,SIEM,Quarterly,2026-07-31,Passed,POL-06§3
+CTL-022,Annual VAPT,VAPT of internet-facing and critical systems by a CERT-In empanelled auditor,Ananya Iyer (CISO),ananya.iyer@example.com,Mobile App,Annual,2025-09-30,Passed,POL-07§1
+CTL-023,VAPT Finding Closure,Critical and High VAPT findings closed within six months,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,Core Banking,Quarterly,2026-06-30,Failed,POL-07§2
+CTL-024,Securities Cyber Audit,Annual cyber audit of Hexa Securities by a CERT-In empanelled auditor,Nisha Bhatt (Compliance Officer Hexa Securities),nisha.bhatt@example.com,Trading Platform,Annual,2025-12-15,Passed,POL-07§3
+CTL-025,Data-at-Rest Encryption,AES-256 encryption of personal data in Core Banking CRM and the Data Warehouse,Ananya Iyer (CISO),ananya.iyer@example.com,Data Warehouse,Half-yearly,2026-08-31,Passed,POL-08§3
+CTL-026,Consent Capture,Consent captured on onboarding journeys and stored in CRM,Kavitha Nair (DPO),kavitha.nair@example.com,CRM,Quarterly,2026-09-30,Passed,POL-08§2
+CTL-027,Email DLP,Email gateway blocks outbound mail containing unmasked PAN or account numbers,Ananya Iyer (CISO),ananya.iyer@example.com,Email Gateway,Quarterly,2025-01-31,Passed,POL-08§3
+CTL-028,Privacy Complaint Handling,Privacy complaints logged and resolved within SLA,Meera Joshi (Customer Service Head),meera.joshi@example.com,CRM,Monthly,2026-10-31,Failed,POL-08§5
+CTL-029,Quarterly Data Disposal,Expired records erased from production and backups,Rahul Mehta (Head IT Ops),rahul.mehta@example.com,Data Warehouse,Quarterly,2025-06-30,Passed,POL-09§2
+CTL-030,Critical Vendor Reassessment,Annual security reassessment of critical vendors,Arjun Sethi (Head Procurement),arjun.sethi@example.com,GRC Tool,Annual,2025-03-31,Passed,POL-10§2

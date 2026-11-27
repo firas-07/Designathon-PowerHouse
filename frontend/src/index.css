@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+/* Hexaware brand tokens (Hexaware Brand Guidelines.pdf). Also usable as Tailwind classes: bg-hx-blue, text-hx-dark ... */
+@theme {
+  --color-hx-blue: #3c2cda;
+  --color-hx-bright: #1d86ff;
+  --color-hx-electric: #14cbde;
+  --color-hx-dark: #07125e;
+  --color-hx-black: #040d43;
+  --color-hx-light: #f4eff2;
+  --color-hx-white: #f8f8f9;
+  --color-hx-snow: #ffffff;
+  --color-hx-honey: #ea9d00;
+  --color-hx-canary: #f4cb4e;
+  --color-hx-border-light: #cbd0e5;
+  --color-hx-border-dark: #535983;
+  --color-hx-silver: #8088a7;
+  --color-hx-error: #da2d2c;
+  --font-display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Heebo', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Screen styles ported from the approved Claude Design mock (unlayered, so they win over Tailwind preflight). */
+@import './rp.css';

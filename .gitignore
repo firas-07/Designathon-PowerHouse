@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# node / vite
+node_modules/
+
+# vercel
+.vercel/
+
+# runtime data
+backend/data/app.db
+backend/data/app.db-*
+backend/data/cache/*
+!backend/data/cache/.gitkeep
+
+# local claude settings
+.claude/settings.local.json
+backend/data/*.db
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/evidence/*
+!backend/data/evidence/.gitkeep
+backend/data/*.db-*
+frontend/*.tsbuildinfo
+.ruff_cache/
+
+# frontend/dist/ is intentionally COMMITTED so `./start.sh` / `uvicorn app.main:app` serve the UI without a Node install.
+
+# runtime pid/log from start.sh
+.run/
+backend/data/.session_secret
+/CLAUDE.md
+.claude
+/docs
+/venv
