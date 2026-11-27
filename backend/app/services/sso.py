@@ -16,12 +16,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from app.config import BACKEND_DIR, get_settings
+from app.config import get_settings
 
 COOKIE = "hg_session"
 STATE_COOKIE = "hg_oauth"
 SESSION_TTL = 8 * 3600
-_SECRET_FILE = BACKEND_DIR / "data" / ".session_secret"
+_SECRET_FILE = get_settings().runtime_dir / ".session_secret"
 
 
 def _secret() -> bytes:
@@ -29,6 +29,7 @@ def _secret() -> bytes:
     if s:
         return s.encode()
     if not _SECRET_FILE.exists():
+        _SECRET_FILE.parent.mkdir(parents=True, exist_ok=True)
         _SECRET_FILE.write_text(secrets.token_hex(32))
         _SECRET_FILE.chmod(0o600)
     return _SECRET_FILE.read_text().strip().encode()

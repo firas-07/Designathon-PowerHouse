@@ -11,7 +11,7 @@ from sqlmodel import Session, select
 
 from app.api import serializers as S
 from app.api.deps import actor, current_user, require
-from app.config import BACKEND_DIR
+from app.config import get_settings
 from app.db import get_session
 from app.models.tables import ActionItem, Evidence, Gap, Obligation, PolicyDraft, User
 from app.services import audit
@@ -19,7 +19,7 @@ from app.services.errors import ApiError
 from app.services.util import next_id
 
 router = APIRouter(prefix="/api", tags=["work"])
-EVIDENCE_DIR = BACKEND_DIR / "data" / "evidence"
+EVIDENCE_DIR = get_settings().runtime_dir / "evidence"
 ALLOWED_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".txt", ".png", ".jpg", ".jpeg", ".pptx"}
 MAX_EVIDENCE_MB = 25
 CO = ("compliance_officer", "admin")

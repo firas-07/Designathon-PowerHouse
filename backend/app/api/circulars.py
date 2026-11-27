@@ -14,7 +14,7 @@ from app.agents import meta as meta_agent
 from app.agents import pipeline
 from app.api import serializers as S
 from app.api.deps import actor, require
-from app.config import BACKEND_DIR
+from app.config import get_settings
 from app.db import get_session
 from app.models.tables import ActionItem, Circular, Clause, Evidence, Gap, Mapping, Obligation, PolicyDraft, Review, User
 from app.services import audit, seed
@@ -23,8 +23,8 @@ from app.services.ingest import read_pages
 from app.services.util import jload
 
 router = APIRouter(prefix="/api/circulars", tags=["circulars"])
-UPLOADS = BACKEND_DIR / "data" / "uploads"
-EVIDENCE_DIR = BACKEND_DIR / "data" / "evidence"
+UPLOADS = get_settings().runtime_dir / "uploads"
+EVIDENCE_DIR = get_settings().runtime_dir / "evidence"
 MAX_UPLOAD_MB = 50
 MAX_PAGES_UPLOAD = 40  # keep the demo fast and within free LLM quotas
 

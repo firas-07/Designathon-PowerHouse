@@ -1,8 +1,9 @@
 """Central settings. Every module reads config from here, never from os.environ directly."""
+import os
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -41,6 +42,10 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite:///./data/app.db"
 
+    # Where runtime data lives (database, uploads, evidence, AI cache, session secret). Empty = backend/data.
+    # On a host with a persistent disk (e.g. Render) set DATA_DIR to the disk mount path, e.g. /var/data.
+    data_dir: str = ""
+
     # SSO (Microsoft Entra ID). Empty client id = demo role switcher.
     azure_ad__client_id: str = ""
     azure_ad__client_secret: SecretStr = SecretStr("")
@@ -58,6 +63,19 @@ class Settings(BaseSettings):
     confidence_high_threshold: float = 0.8
     unverified_citation_confidence_cap: float = 0.3
     review_sla_days: int = 3
+
+    @model_validator(mode="after")
+    def _render_url(self) -> "Settings":
+        # On Render the public URL is provided automatically; use it unless PUBLIC_BASE_URL was set explicitly.
+        ext = os.environ.get("RENDER_EXTERNAL_URL", "")
+        if ext and "PUBLIC_BASE_URL" not in os.environ and self.public_base_url == "http://localhost:8000":
+            self.public_base_url = ext.rstrip("/")
+        return self
+
+    @property
+    def runtime_dir(self) -> Path:
+        """Folder for everything the app writes at run time."""
+        return Path(self.data_dir) if self.data_dir else BACKEND_DIR / "data"
 
     @property
     def sso_enabled(self) -> bool:
@@ -83,12 +101,16 @@ class Settings(BaseSettings):
     @property
     def cache_path(self) -> Path:
         p = Path(self.llm_cache_dir)
-        return p if p.is_absolute() else BACKEND_DIR / p
+        if p.is_absolute():
+            return p
+        return self.runtime_dir / "cache" if (self.data_dir and self.llm_cache_dir == "data/cache") else BACKEND_DIR / p
 
     @property
     def resolved_database_url(self) -> str:
         """Resolve relative sqlite paths against backend/ so cwd doesn't matter."""
         prefix = "sqlite:///"
+        if self.data_dir and self.database_url == "sqlite:///./data/app.db":
+            return prefix + "/" + str((self.runtime_dir / "app.db").resolve()).lstrip("/")
         if self.database_url.startswith(prefix) and not self.database_url.startswith(prefix + "/"):
             rel = self.database_url[len(prefix):]
             return prefix + str((BACKEND_DIR / rel).resolve())
