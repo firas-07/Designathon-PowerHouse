@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Eye, LayoutGrid, List, Upload } from 'lucide-react'
+import { Check, Eye, LayoutGrid, List, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -8,7 +8,7 @@ import type { CircularRow } from '../api/types'
 import { CircularsTable } from '../components/CircularsTable'
 import { DeleteCircular } from '../components/DeleteCircular'
 import { regColor } from '../components/regColor'
-import { ErrorBox, Loading } from '../components/ui'
+import { ErrorBox, Loading, PageHeader } from '../components/ui'
 import { fmtDate } from '../lib'
 
 const ST: Record<string, string> = { Reviewed: 'st-a', 'In review': 'st-p', 'Awaiting review': 'st-p', Analysing: 'st-e', Error: 'st-r', 'Not analysed': 'st-n', 'Applicability check': 'st-n' }
@@ -18,7 +18,6 @@ function NoticeCard({ r }: { r: CircularRow }) {
   const tiles = [['c', 'Critical', r.gaps.critical], ['h', 'High', r.gaps.high], ['m', 'Medium', r.gaps.medium], ['l', 'Low', r.gaps.low]] as const
   return (
     <article className="nc" style={{ '--reg': regColor(r.regulator) } as React.CSSProperties}>
-      <div className="nc-band" />
       <div className="nc-body">
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <span className={`reg reg-${r.regulator.toLowerCase()}`}>{r.regulator}</span>
@@ -27,8 +26,8 @@ function NoticeCard({ r }: { r: CircularRow }) {
         <Link to={`/circulars/${r.id}`} className="nc-title clamp2" title={r.title}>{r.title}</Link>
         <span className="small muted nc-ref">{r.reference_no}{r.issue_date ? ` · issued ${fmtDate(r.issue_date)}` : ''}</span>
         <div className="nc-prog">
-          <div className="row" style={{ justifyContent: 'space-between' }}><span><b className="nc-big">{r.obligations || '—'}</b> <span className="small muted">obligations</span></span><span className="small muted">{r.approved} approved · {pct}%</span></div>
-          <div className="bar nt-bar"><div style={{ width: `${pct}%`, background: pct === 100 ? '#14CBDE' : '#3C2CDA' }} /></div>
+          <div className="row" style={{ justifyContent: 'space-between' }}><span><b className="nc-big">{r.obligations || '—'}</b> <span className="small muted">obligations</span></span><span className={`small ${pct === 100 ? 'nc-done' : 'muted'}`}>{pct === 100 ? <><Check className="i i-sm" aria-hidden />All approved</> : `${r.approved} approved · ${pct}%`}</span></div>
+          <div className="bar nt-bar"><div style={{ width: `${pct}%`, background: pct === 100 ? 'var(--ok)' : '#3C2CDA' }} /></div>
         </div>
         <div className="nc-gaps" aria-label="Gaps by severity">
           {tiles.map(([k, l, n]) => <div key={k} className={`nc-gap g-${k} ${n === 0 ? 'zero' : ''}`}><span className="nc-gap-n">{n}</span><span className="nc-gap-l">{l}</span></div>)}
@@ -60,17 +59,13 @@ export default function Circulars() {
   ]
   return (
     <div className="ncp">
-      <section className="nc-hero">
-        <div className="nc-hero-t">
-          <h1>Compliance Notice</h1>
-          <p>Regulator documents ingested into Hexa Guard. Open one to see its obligations, each with its source clause.</p>
-        </div>
-        <Link className="btn nc-hero-btn" to="/upload"><Upload className="i" aria-hidden />Upload Compliance Notice</Link>
-        <div className="nc-hero-stats">
-          {stats.map((s) => (
-            <div key={s.label} className={`nc-hs tone-${s.tone}`}><span className="nc-hs-n">{s.value}</span><span className="nc-hs-l">{s.label}</span><span className="nc-hs-s">{s.sub}</span></div>
-          ))}
-        </div>
+      <PageHeader title="Compliance Notice" sub="Regulator documents ingested into Hexa Guard. Open one to see its obligations, each with its source clause.">
+        <Link className="btn btn-p" to="/upload"><Upload className="i" aria-hidden />Upload Compliance Notice</Link>
+      </PageHeader>
+      <section className="kpis" aria-label="Summary">
+        {stats.map((s) => (
+          <div key={s.label} className="card kpi"><span className="lbl">{s.label}</span><span className={`n ${s.tone === 'alert' ? 'kpi-red' : ''}`}>{s.value}</span><span className="small muted">{s.sub}</span></div>
+        ))}
       </section>
       {q.isPending ? <Loading /> : q.isError ? <ErrorBox error={q.error} retry={() => void q.refetch()} /> : (
         <>

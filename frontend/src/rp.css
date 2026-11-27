@@ -199,7 +199,7 @@ ins{color:var(--hx);text-decoration:underline;text-decoration-color:var(--hx);te
 @media (prefers-reduced-motion:reduce){.sl-h,.sl-bar span{animation:none}.sl-bar span{width:100%;opacity:.5}.sl,.sl-msg{animation:none}}
 
 /* users & roles */
-:root{--ok:#1E7B3A} /* team-approved exception to the Hexaware palette: verified-email tick, admin Active/Published/Passed chips, Approved on Policy Updates; see hexaware-ui skill */
+:root{--ok:#1E7B3A} /* team-approved exception to the Hexaware palette: verified-email tick, admin Active/Published/Passed chips, Approved on Policy Updates, positive labels + approved progress on Dashboard/Circulars; see hexaware-ui skill */
 .st-ok{background:rgba(30,123,58,.10);border-color:var(--ok);color:var(--ok)}
 .invite{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .in-wrap{position:relative}
@@ -456,13 +456,9 @@ ins{color:var(--hx);text-decoration:underline;text-decoration-color:var(--hx);te
 
 /* Dashboard: warmer, friendlier tones (Hexaware Light, Honey, Electric, Hexaware blue only) */
 .dash{background:#F4EFF2;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:24px}
-.dash .card{border-color:#E4DCE2;box-shadow:0 1px 2px rgba(7,18,94,.04)}
+.dash .card{border:0;box-shadow:0 1px 3px rgba(7,18,94,.07),0 1px 2px rgba(7,18,94,.04)}
 .dash .kpi{position:relative;overflow:hidden}
-.dash .kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:#3C2CDA}
-.dash .kpi-honey::before{background:#EA9D00}
-.dash .kpi-ok::before{background:#14CBDE}
-.dash .kpi-alert::before{background:#DA2D2C}
-.dash .kpi-chip-ok{background:#e9fbfd;border:1px solid #14CBDE;color:#07125E}
+.dash .kpi-chip-ok{background:rgba(30,123,58,.10);border:1px solid var(--ok);color:var(--ok)}
 .dash .kpi-honey:hover{box-shadow:0 4px 14px rgba(234,157,0,.18)}
 .dash .tbox th,.dash .card-h{background:#FBF8FA}
 .dash .bar{background:#F4EFF2}
@@ -579,6 +575,7 @@ ins{color:var(--hx);text-decoration:underline;text-decoration-color:var(--hx);te
 .nt-st.st-r{background:#FDECEC;border-color:#DA2D2C;color:#B42322}
 .nt-st.st-e{background:#EEF0FF;border-color:#B9B2F5;color:#3C2CDA}
 .nt-st.st-n{background:#F1F2F7;border-color:#CBD0E5;color:#535983}
+.nt-st.st-ok{background:rgba(30,123,58,.10);border-color:var(--ok);color:var(--ok)}
 
 /* notices table: everything on one line; long titles are cut with "…" (full text on hover) */
 .nt td,.nt th{white-space:nowrap}
@@ -644,3 +641,57 @@ button.mg-node:focus-visible{outline:2px solid #1D86FF;outline-offset:2px}
 .clamp4{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .mg-node{transition:box-shadow .15s,transform .15s}
 @media (prefers-reduced-motion:reduce){.mg-node{transition:none}button.mg-node:hover{transform:none}}
+
+/* Compliance Notice: same calm look as the other pages (plain header, simple number cards, soft colours) */
+.kpi-red{color:#DA2D2C !important}
+.nc{border-color:var(--bl);box-shadow:none}
+.nc:hover{box-shadow:0 4px 14px rgba(7,18,94,.08);transform:none}
+.nc-band{display:none}
+.nc-gap{border:1px solid transparent}
+.nc-gap.g-c{background:#FDECEC;border-color:#F3C4C3;color:#B42322}
+.nc-gap.g-h{background:#FFF6E0;border-color:#F2D8A0;color:#8A5A00}
+.nc-gap.g-m{background:#FFFBEA;border-color:#F1E3A8;color:#7A6200}
+.nc-gap.g-l{background:#F4F5FA;border-color:#E1E4F0;color:#535983}
+.nc-gap.zero{opacity:.5}
+.nc-gap-n{font-weight:400}
+.reg{font-weight:500}
+.reg-rbi{background:#EEF0FF;color:#3C2CDA;box-shadow:inset 0 0 0 1px #D2D6FA}
+.reg-sebi{background:#EAF3FF;color:#1763C7;box-shadow:inset 0 0 0 1px #C8DFFA}
+.reg-irdai{background:#E8FAFC;color:#0B6E78;box-shadow:inset 0 0 0 1px #BFEFF4}
+.reg-meity{background:#FFF6E0;color:#8A5A00;box-shadow:inset 0 0 0 1px #F2D8A0}
+.nt-regbtn.on{background:var(--reg);color:#fff}
+/* detail-page banner: no coloured top line */
+.nc-hero{border-top:1px solid #E4DCE2;box-shadow:none}
+.ncp .cd-hero{border-top-color:#E4DCE2}
+.nc-done{display:inline-flex;align-items:center;gap:5px;color:#0B6E78;font-weight:500}
+
+/* "Complete" = the team-approved green (--ok), see hexaware-ui skill: Reviewed status, approved bar, "All approved" on the Compliance Notice cards */
+.nt-st.st-a{background:rgba(30,123,58,.10);border-color:var(--ok);color:var(--ok)}
+.nc-done{color:var(--ok)}
+.nc-done .i{width:16px;height:16px;padding:2px;border-radius:50%;background:var(--ok);color:#fff;stroke-width:3}
+
+/* Policy Updates */
+.pu-list{display:flex;flex-direction:column;align-self:flex-start;position:sticky;top:12px}
+.pu-list-h{padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--bl)}
+.pu-list-h .row{flex-wrap:wrap}
+.pu-scroll{max-height:calc(100vh - 330px);overflow-y:auto}
+.pu-grp{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:8px 16px;background:#F4EFF2;border-bottom:1px solid var(--bl);font-size:12.5px;color:#07125E}
+.pu-grp .muted{margin-left:auto}
+.pu-detail{overflow:hidden}
+.pu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 14px;flex-wrap:wrap}
+.pu-title{margin:0;font-family:Manrope,sans-serif;font-weight:300;font-size:24px;line-height:1.25;color:#07125E}
+.pu-meta{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 24px 16px;font-size:13px;color:#535983;border-bottom:1px solid var(--bl)}
+.pu-meta span{display:inline-flex;align-items:center;gap:6px}
+.pu-meta .i{color:#8088A7}
+.pu-why{margin:18px 24px 0;padding:14px 16px;background:#F4EFF2;border-radius:10px;display:flex;flex-direction:column;gap:4px}
+.pu-why p{margin:0;line-height:1.6}
+.pu-body{padding:20px 24px 4px;display:flex;flex-direction:column;gap:12px}
+.pu-sec{margin:0;font-family:Manrope,sans-serif;font-weight:500;font-size:15px;color:#07125E}
+.pu-side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pu-col{border:1px solid var(--bl);border-radius:10px;padding:14px 16px;background:#fff}
+.pu-col.after{background:#FAFAFF;border-color:#D2D6FA}
+.pu-col p{margin:6px 0 0;line-height:1.7;font-size:14.5px}
+.pu-foot{padding:14px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pu-decide{padding:4px 24px 22px}
+.seg button.txt{width:auto;padding:0 12px;font-size:13px;font-family:Manrope,sans-serif;font-weight:500}
+@media (max-width:900px){.pu-side{grid-template-columns:1fr}.pu-list{position:static}}

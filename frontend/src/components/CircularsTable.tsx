@@ -6,7 +6,7 @@ import type { CircularRow } from '../api/types'
 import { DeleteCircular } from './DeleteCircular'
 import { regColor } from './regColor'
 
-const ST: Record<string, string> = { Reviewed: 'st-a', 'In review': 'st-p', 'Awaiting review': 'st-p', Analysing: 'st-e', Error: 'st-r', 'Not analysed': 'st-n', 'Applicability check': 'st-n' }
+const ST: Record<string, string> = { Reviewed: 'st-ok', 'In review': 'st-p', 'Awaiting review': 'st-p', Analysing: 'st-e', Error: 'st-r', 'Not analysed': 'st-n', 'Applicability check': 'st-n' }
 
 export function CircularsTable({ rows, canDelete = false }: { rows: CircularRow[]; canDelete?: boolean }) {
   return (
@@ -24,7 +24,7 @@ export function CircularsTable({ rows, canDelete = false }: { rows: CircularRow[
                 <td><div className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
                   {([['c', 'C', r.gaps.critical], ['h', 'H', r.gaps.high], ['m', 'M', r.gaps.medium], ['l', 'L', r.gaps.low]] as const).map(([k, l, n]) => <span key={k} className={`chip sev-${k} nt-gap ${n === 0 ? 'zero' : ''}`}>{l} {n}</span>)}
                 </div></td>
-                <td><div className="col" style={{ gap: 6, minWidth: 130 }}><span className="row" style={{ justifyContent: 'space-between' }}><span>{r.approved} / {r.obligations}</span><span className="small muted">{pct}%</span></span><div className="bar nt-bar"><div style={{ width: `${pct}%`, background: pct === 100 ? '#14CBDE' : '#3C2CDA' }} /></div></div></td>
+                <td><div className="col" style={{ gap: 6, minWidth: 130 }}><span className="row" style={{ justifyContent: 'space-between' }}><span>{r.approved} / {r.obligations}</span><span className="small muted">{pct}%</span></span><div className="bar nt-bar"><div style={{ width: `${pct}%`, background: 'var(--ok)' }} /></div></div></td>
                 <td><span className={`chip nt-st ${ST[r.status_label] ?? 'st-n'}`}>{r.status_label}</span></td>
                 <td><div className="row" style={{ gap: 8, justifyContent: 'flex-end', flexWrap: 'nowrap' }}>
                   <Link className="btn btn-o btn-sm" to={`/circulars/${r.id}`} aria-label={`View ${r.title}`}><Eye className="i i-sm" aria-hidden />View</Link>
