@@ -67,11 +67,10 @@ export const Empty = ({ title, children }: { title: string; children?: ReactNode
 
 export function Drawer({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: ReactNode }) {
   useEffect(() => {  // freeze the page behind the drawer, so only the drawer scrolls (no double scrollbar)
+    // Only <html>: putting overflow:hidden on <body> too makes the sticky sidebar lose its position when the page is scrolled.
     const h = document.documentElement.style.overflow
-    const b = document.body.style.overflow
     document.documentElement.style.overflow = 'hidden'
-    document.body.style.overflow = 'hidden'
-    return () => { document.documentElement.style.overflow = h; document.body.style.overflow = b }
+    return () => { document.documentElement.style.overflow = h }
   }, [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }

@@ -41,3 +41,5 @@ backend/data/.session_secret
 .claude
 /docs
 /venv
+# recorded product demo (large binary; share the file directly)
+demo-video/
